@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAMC Center App Launcher — Case Study · Saqer Al-Ghamdi</title>
+<meta name="description" content="A branded Electron desktop hub giving King Abdullah Medical City staff one searchable place to reach dozens of internal systems — live in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Saqer Al-Ghamdi <span class="ar">صقر الغامدي</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">← Work / 04 — Internal Tool · In Production</a>
+    <h1>KAMC Center App Launcher</h1>
+    <p class="case-ar">مدينة الملك عبدالله الطبية — مركز التطبيقات</p>
+    <p class="case-lede">A branded internal desktop launcher for King Abdullah Medical City staff: a single searchable hub for dozens of internal clinical and administrative systems — web apps, legacy Java tools, and network folders — behind one consistent interface. Deployed and in daily use by KAMC's IT/ICT department today.</p>
+    <div class="ledger">
+      <div><p class="lk">Role</p><p class="lv">Designed, coded &amp; implemented independently</p></div>
+      <div><p class="lk">Type</p><p class="lv">Official internal tool — work experience, in active production</p></div>
+      <div><p class="lk">Stack</p><p class="lv">Electron 29 · Vanilla HTML/CSS/JS · Node.js</p></div>
+      <div><p class="lk">Status</p><p class="lv">Live — daily use across KAMC IT/ICT</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+  <div class="wrap">
+
+    <figure>
+      <img src="assets/kamc.webp" alt="KAMC Center launcher full window with categorized hospital application cards and Arabic search bar" loading="lazy">
+      <figcaption>Fig. 1 — The launcher: categorized app cards ("Medical Services", "Self Services") under official KAMC branding.</figcaption>
+    </figure>
+
+    <div class="case-section">
+      <h2>The problem: a hospital's fragmented digital front door</h2>
+      <p>Large hospital IT environments run dozens of disconnected internal systems — clinical information systems, imaging tools, ERP, compliance training, service desks. Staff had no single, on-brand entry point to find and launch them, creating friction and inconsistent access, especially for non-technical clinical staff under time pressure.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Design: one card language for a messy catalog</h2>
+      <p>The catalog is genuinely heterogeneous: browser URLs, native Windows executables (including legacy JNLP-based Java clinical imaging tools), and shared network folders. The design decision was to hide that mess behind one consistent, card-based visual language — every resource looks and behaves the same from the user's side, whatever it launches underneath.</p>
+      <ul>
+        <li>A single search box with live, search-as-you-type filtering across all cards</li>
+        <li>Arabic RTL layout matching the hospital's primary working language</li>
+        <li>Official KAMC brand guideline applied throughout — logo system, icon set, accreditation footer</li>
+        <li>An in-app toast/overlay notification system for hospital-wide announcements: noticeable, dismissible, not disruptive</li>
+        <li>Auto-hiding header and footer on scroll for a cleaner full-screen feel</li>
+      </ul>
+    </div>
+
+    <div class="fig-grid">
+      <figure><img src="assets/kamc.webp" alt="KAMC launcher medical services category with search" loading="lazy"><figcaption>Fig. 2 — Search-first entry: instant filtering across the full catalog.</figcaption></figure>
+      <figure><img src="assets/kamc-splash.webp" alt="KAMC splash screen with the official King Abdullah Medical City logo" loading="lazy"><figcaption>Fig. 3 — Branded splash screen on launch.</figcaption></figure>
+    </div>
+
+    <div class="case-section">
+      <h2>Technical approach: a safe bridge to the OS</h2>
+      <p>The interesting engineering problem is security: the launcher must trigger OS-level actions — open external URLs, launch local <code>.exe</code>/<code>.jnlp</code> tools, open network shares — without exposing full Node access to the renderer. I built the Electron main process and a <code>preload.js</code> context bridge exposing a minimal, safe <code>window.electronAPI</code> surface, keeping Node and OS access out of the renderer entirely.</p>
+      <p>The app runs as a native Windows application, launches at startup (via Windows shortcut integration), and pairs with a companion Node.js notification server that pushes organizational announcements rendered as in-app toasts and modals.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Outcome</h2>
+      <p>Live and in daily use across KAMC's IT/ICT department — real, currently-running production software that reduces the friction of a large, fragmented hospital IT ecosystem to a single branded, searchable entry point with built-in organizational messaging.</p>
+      <div class="metrics">
+        <div class="metric"><p class="mv">1</p><p class="mk">Entry point replacing dozens of bookmarks and desktop shortcuts</p></div>
+        <div class="metric"><p class="mv">3</p><p class="mk">Resource types unified: web, native executables, network folders</p></div>
+        <div class="metric"><p class="mv">✓</p><p class="mk">In active daily production use at a major Saudi medical city</p></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="wrap next-prev">
+    <a href="sa-transport.html">← Prev: SA Transport Management System</a>
+    <a href="arabati.html">Next: Arabati — Deployment &amp; OTP →</a>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-contact">
+      <a href="mailto:SFghamdi@outlook.com">SFghamdi@outlook.com</a>
+      <a href="https://www.linkedin.com/in/saqer-alghamdi/" rel="noopener">linkedin.com/in/saqer-alghamdi</a>
+    </div>
+    <p class="foot-note" style="margin-top:0">© 2026 Saqer Al-Ghamdi</p>
+  </div>
+</footer>
+
+</body>
+</html>

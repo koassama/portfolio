@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balady Inspector Platform — Case Study · Saqer Al-Ghamdi</title>
+<meta name="description" content="HCI graduation capstone: 106-participant user research, a Figma design system, and a working Flutter prototype for municipal inspectors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Saqer Al-Ghamdi <span class="ar">صقر الغامدي</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">← Work / 01 — Graduation Capstone</a>
+    <h1>Balady Inspector Platform</h1>
+    <p class="case-ar">منصة مراقبة البلاغات البلدية للمراقبين</p>
+    <p class="case-lede">Citizen channels solve <em>reporting</em>. They don't solve <em>resolution</em>. This HCI graduation capstone gives the municipal inspectors and supervisors who actually process complaints a dedicated operational workbench — grounded in a 106-participant research study and delivered as a working, API-connected Flutter prototype.</p>
+    <div class="ledger">
+      <div><p class="lk">Role</p><p class="lv">UX researcher · Product designer · Flutter developer</p></div>
+      <div><p class="lk">Type</p><p class="lv">HCI graduation capstone (team project)</p></div>
+      <div><p class="lk">Stack</p><p class="lv">Flutter · Dart · Material 3 · Figma</p></div>
+      <div><p class="lk">Research</p><p class="lv">106-participant survey + 8-task usability evaluation</p></div>
+      <div><p class="lk">Outcome</p><p class="lv">90.3% task success · 4.4/5 satisfaction</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+  <div class="wrap">
+
+    <figure>
+      <img src="assets/Hero.svg" alt="Three Balady Inspector app screens: home dashboard with KPIs, complaint list with status filters, and complaint detail with map and action log" loading="lazy">
+      <figcaption>Fig. 1 — Core inspector journey: home dashboard (live KPIs, status counts) → complaint list → complaint detail.</figcaption>
+    </figure>
+
+    <div class="case-section">
+      <h2>The problem: what happens <em>after</em> the complaint?</h2>
+      <p>Most municipal complaint systems — including Saudi Arabia's Balady/940 — are citizen-facing. They let residents report problems, but do little to support the internal workflow that follows. Our research documented five recurring operational failures: slow complaint assignment, weak performance tracking, non-standardized field documentation, difficulty generating real-time reports, and a general mismatch with Saudi digital-government transformation goals.</p>
+      <p>These gaps hurt service quality and citizen outcomes even when the reporting channel itself works fine. The opportunity was clear: build for the inspector, not the reporter.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Research: 106 municipal staff, structured findings</h2>
+      <p>We conducted a structured survey with 106 municipal staff — field inspectors, supervisors, and environmental inspectors, most with 4–6 years of experience — and complemented it with a competitive analysis positioning the product against existing citizen-facing tools (Balady/940, FixMyStreet, CitySolution).</p>
+      <p>The critical move was converting findings directly into design decisions rather than leaving them as a research report:</p>
+      <table class="map-table">
+        <thead><tr><th>Research pain point</th><th>Design decision</th></tr></thead>
+        <tbody>
+          <tr><td>Weak performance tracking</td><td>Dashboard KPI cards (daily closure rate, weekly response time) and status summaries visible on the home screen</td></tr>
+          <tr><td>Slow complaint assignment</td><td>Visible new/delayed complaint counts; status-driven prioritization in the list view</td></tr>
+          <tr><td>Non-standardized field documentation</td><td>Structured complaint-detail schema (image, ID, category, status, description)</td></tr>
+          <tr><td>No real-time reporting</td><td>Live API-backed data throughout, supervisor KPI dashboards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="case-section">
+      <h2>Design: a status-driven interaction model</h2>
+      <p>The design system was built in Figma — components, user flows, and a high-fidelity clickable prototype covering both the inspector and supervisor journeys. The core interaction idea: <strong>the interface changes with the complaint's state</strong>. A complaint that is new, in progress, delayed, escalated, or completed exposes different actions, so inspectors never see irrelevant options.</p>
+      <ul>
+        <li>Mobile-first dashboard with live KPIs and status counts</li>
+        <li>Complaint list with category/status filtering, search, and visual status indicators</li>
+        <li>Team chat module for inspection groups; inspector profile with performance indicators</li>
+        <li>Full Arabic RTL interface, IBM Plex Sans Arabic typography, light/dark/system modes</li>
+      </ul>
+    </div>
+
+    <div class="fig-phones">
+      <figure><img src="assets/الرئيسية.svg" alt="Home dashboard with daily closure rate 52%, weekly response time 5.2 days, status counts and recent complaints" loading="lazy"><figcaption>Fig. 2 — Home: KPI cards born directly from the "weak performance tracking" finding.</figcaption></figure>
+      <figure><img src="assets/البلاغات.svg" alt="Complaint list with category filter chips, status summary strip and per-complaint status badges" loading="lazy"><figcaption>Fig. 3 — Complaint list: category chips, status strip, and status-driven action buttons per card.</figcaption></figure>
+      <figure><img src="assets/تفاصيل البلاغ.svg" alt="Complaint detail screen with photo, priority badges, location map, coordinates and a timestamped action log" loading="lazy"><figcaption>Fig. 4 — Detail: structured schema, location, and a timestamped action log — standardized field documentation.</figcaption></figure>
+    </div>
+
+    <div class="case-section">
+      <h2>Build: a real prototype, not static screens</h2>
+      <p>I implemented the Flutter application with a layered architecture: a presentation layer (8 screens), a state layer (loading, navigation, filters, theme mode), a service layer (an <code>ApiService</code> handling HTTP/JSON against a live REST backend), and a model layer — a <code>Ticket</code> model whose <code>colorForStatus</code> and <code>buttonsForStatus</code> helpers make the UI context-aware based on complaint status.</p>
+      <p>A centralized theme system defines the status palette (New = blue, In Progress = amber, Delayed = red, Escalated = purple, Completed = green) with full light/dark support, and IndexedStack-based bottom navigation preserves screen state across tabs.</p>
+    </div>
+
+    <div class="fig-phones" style="max-width:660px">
+      <figure><img src="assets/message-f.svg" alt="Conversations screen listing inspection group chats with unread filters and Hijri dates" loading="lazy"><figcaption>Fig. 5 — Team chat for inspection groups, with unread filtering and Hijri dates.</figcaption></figure>
+      <figure><img src="assets/information-f-بياناتي.svg" alt="Inspector profile screen with employee ID, personal KPI cards and complaint history tabs" loading="lazy"><figcaption>Fig. 6 — Inspector profile: identity plus personal performance indicators.</figcaption></figure>
+    </div>
+
+    <div class="case-section">
+      <h2>Evaluation: measured, not assumed</h2>
+      <p>We ran a scenario-based usability evaluation across 8 core tasks — login, dashboard read, search, filter, detail view, escalate, close, and evidence upload.</p>
+      <div class="metrics">
+        <div class="metric"><p class="mv">90.3%</p><p class="mk">Average task success across 8 tasks</p></div>
+        <div class="metric"><p class="mv">4.4/5</p><p class="mk">Average user satisfaction</p></div>
+        <div class="metric"><p class="mv">98%</p><p class="mk">Login task success</p></div>
+        <div class="metric"><p class="mv">95%</p><p class="mk">Detail-view task success</p></div>
+      </div>
+      <p>The weakest tasks — evidence upload (84%) and escalation (86%) — became the top of a prioritized recommendations list, exactly how an evaluation should feed a roadmap.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Impact &amp; next steps</h2>
+      <p>The project delivered a validated Figma design system, a full UX/technical report, and a working Flutter prototype with live API data — positioned as a stakeholder proposal for Saudi municipal digital transformation, aligned with the DGA's "Code of Platforms" accreditation direction. It was also presented at the Enjaz Exhibition during the Career and Innovation Forum 2026.</p>
+      <p>The deliberate framing: we weren't asking stakeholders to accept a finished production app, but demonstrating — with data — what a dedicated development team should build next: hardened evidence upload, clearer escalation, and a production backend.</p>
+    </div>
+
+  </div>
+  <div class="wrap next-prev">
+    <a href="index.html#work">← All work</a>
+    <a href="dga-auditor.html">Next: Saudi DGA Compliance Auditor →</a>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-contact">
+      <a href="mailto:SFghamdi@outlook.com">SFghamdi@outlook.com</a>
+      <a href="https://www.linkedin.com/in/saqer-alghamdi/" rel="noopener">linkedin.com/in/saqer-alghamdi</a>
+    </div>
+    <p class="foot-note" style="margin-top:0">© 2026 Saqer Al-Ghamdi</p>
+  </div>
+</footer>
+
+</body>
+</html>

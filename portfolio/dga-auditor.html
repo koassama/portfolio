@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saudi DGA Compliance Auditor — Case Study · Saqer Al-Ghamdi</title>
+<meta name="description" content="A Next.js tool that audits Saudi government websites against DGA design standards and WCAG 2.1 AA, producing scored PDF/Excel reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Saqer Al-Ghamdi <span class="ar">صقر الغامدي</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">← Work / 02 — Web App · Accessibility Engineering</a>
+    <h1>Saudi DGA Compliance Auditor</h1>
+    <p class="case-ar">مدقق الامتثال لهيئة الحكومة الرقمية</p>
+    <p class="case-lede">Saudi government websites are mandated to follow the Digital Government Authority's design tokens, typography, colors, and accessibility rules — but compliance was checked manually: slow, inconsistent, expensive. This tool crawls a URL (or accepts a screenshot or mobile app), runs 200+ automated checks against the official design system, and returns a scored, downloadable compliance report in seconds.</p>
+    <div class="ledger">
+      <div><p class="lk">Role</p><p class="lv">Designer &amp; developer, end-to-end (solo)</p></div>
+      <div><p class="lk">Type</p><p class="lv">Working tool — used to produce real audit reports (run locally, not publicly hosted)</p></div>
+      <div><p class="lk">Stack</p><p class="lv">Next.js 16 · React 19 · TypeScript · Tailwind</p></div>
+      <div><p class="lk">Engine</p><p class="lv">Custom crawler + compliance-scoring engine (in-house)</p></div>
+      <div><p class="lk">Output</p><p class="lv">Scored dashboard · PDF &amp; Excel reports</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+  <div class="wrap">
+
+    <figure>
+      <img src="assets/dga.webp" alt="DGA Compliance Auditor landing page with a live compliance score card showing category scores" loading="lazy">
+      <figcaption>Fig. 1 — Landing page: audit modes and a live score dashboard, bilingual English/Arabic navigation.</figcaption>
+    </figure>
+
+    <div class="case-section">
+      <h2>The problem: "does this feel compliant?" is not a test</h2>
+      <p>Government entities must follow the DGA's written design guidelines, but there was no fast way to check whether a live site actually complied. Manual reviews were subjective and inconsistent — and non-compliance creates real accessibility barriers for people with disabilities and the elderly, a concern documented in the DGA's own accessibility guideline material.</p>
+      <p>The core of this project is an HCI judgment call: turning subjective design guidelines into objective, testable criteria — contrast ratios, font-size thresholds, palette-distance tolerance.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Research: grounding rules in real standards</h2>
+      <p>The rule set is built from two sources: the DGA's official design tokens (colors, typography, spacing) and WCAG 2.1 AA — including the DGA's own accessibility mandate, the "Guideline for Web Accessibility of Digital Channels Content to Serve People with Disabilities and the Elderly." Every check traces back to a written requirement, so findings are defensible in front of government stakeholders.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>How it works: crawler → engine → score → report</h2>
+      <ul>
+        <li><strong>Live URL auditing</strong> — fetches a page and its stylesheets, then runs the automated checks</li>
+        <li><strong>Color compliance engine</strong> — compares every color used against the official DGA palette using color-distance math</li>
+        <li><strong>Typography compliance</strong> — validates required fonts (IBM Plex Sans Arabic / Noto Sans Arabic) and minimum sizes</li>
+        <li><strong>WCAG 2.1 AA contrast validation</strong> — real relative-luminance calculations against the 4.5:1 minimum, not approximations</li>
+        <li><strong>Screenshot &amp; mobile-app modes</strong> — design review without a live URL, including RTL typography and touch-target checks</li>
+        <li><strong>Reports</strong> — a scored dashboard with category breakdowns, plus exportable PDF (jsPDF/html2canvas) and Excel (xlsx) deliverables with remediation guidance, and stored audit history</li>
+      </ul>
+    </div>
+
+    <div class="fig-grid">
+      <figure><img src="assets/dga2.webp" alt="Audit configuration screen with Quick URL, upload, mobile app and full audit modes plus filter categories" loading="lazy"><figcaption>Fig. 2 — Audit modes and rule categories, mapped to the DGA design system.</figcaption></figure>
+      <figure><img src="assets/dga3.webp" alt="Full audit report showing a 54% non-compliant verdict, executive summary and category scores" loading="lazy"><figcaption>Fig. 3 — A full 20-page crawl: verdict banner, executive summary, category scores, PDF/MD/XLS export.</figcaption></figure>
+    </div>
+
+    <div class="case-section">
+      <h2>Designed for stakeholders, not just developers</h2>
+      <p>The dashboard is readable at a glance for non-technical readers — grade badges, category scores, and charts rather than a raw list of code errors. Every finding carries remediation guidance, so the report is a to-do list, not just a verdict.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Real-world result</h2>
+      <p>The tool was validated against real Saudi ministry websites as part of related freelance compliance-auditing work, surfacing concrete, prioritized findings — for example, one ministry site scored 72% overall compliance, with critical contrast failures as low as 1.13:1, missing alt text, and non-DGA fonts and colors. A subjective design review became a measurable, actionable report.</p>
+      <div class="metrics">
+        <div class="metric"><p class="mv">200+</p><p class="mk">Automated checks per audit</p></div>
+        <div class="metric"><p class="mv">4.5:1</p><p class="mk">WCAG AA contrast threshold, computed from relative luminance</p></div>
+        <div class="metric"><p class="mv">1.13:1</p><p class="mk">Worst contrast failure found on a real ministry site</p></div>
+        <div class="metric"><p class="mv">3</p><p class="mk">Export formats: PDF, Excel, Markdown</p></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <h2>Challenges &amp; reflection</h2>
+      <ul>
+        <li>Translating a design-system PDF (colors, fonts, spacing) into deterministic, programmatic rules</li>
+        <li>Handling cross-origin stylesheet fetching and malformed HTML from real government sites</li>
+        <li>Balancing strict WCAG accuracy with practical, explainable scoring for non-technical readers</li>
+      </ul>
+      <p>Next, I'd add AI-assisted remediation suggestions and CI/CD integration so compliance becomes a continuous check rather than a periodic audit.</p>
+    </div>
+
+  </div>
+  <div class="wrap next-prev">
+    <a href="balady.html">← Prev: Balady Inspector Platform</a>
+    <a href="sa-transport.html">Next: SA Transport Management System →</a>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-contact">
+      <a href="mailto:SFghamdi@outlook.com">SFghamdi@outlook.com</a>
+      <a href="https://www.linkedin.com/in/saqer-alghamdi/" rel="noopener">linkedin.com/in/saqer-alghamdi</a>
+    </div>
+    <p class="foot-note" style="margin-top:0">© 2026 Saqer Al-Ghamdi</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arabati — Deployment &amp; OTP Verification · Saqer Al-Ghamdi</title>
+<meta name="description" content="Took a Saudi food-truck marketplace live on a self-managed VPS under a .sa domain and built its phone/email OTP verification on the Taqnyat SMS gateway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Saqer Al-Ghamdi <span class="ar">صقر الغامدي</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">← Work / 05 — DevOps &amp; Integration Contribution</a>
+    <h1>Arabati — Production Deployment &amp; OTP Verification</h1>
+    <p class="case-ar">عربتي</p>
+    <p class="case-lede">Arabati is a digital marketplace for buying and renting food trucks in Saudi Arabia. The platform itself pre-existed; my role was a scoped, specialist one — taking it from a sandboxed prototype to a live production deployment on a self-managed VPS under a Saudi (.sa) domain, and building the phone + email OTP verification system it was missing.</p>
+    <div class="ledger">
+      <div><p class="lk">Role</p><p class="lv">Freelance DevOps &amp; backend integration (scoped contribution)</p></div>
+      <div><p class="lk">Status</p><p class="lv">Live in production at arabatihub.sa</p></div>
+      <div><p class="lk">Infra</p><p class="lv">Self-managed VPS · DNS · HTTPS/SSL · .sa domain</p></div>
+      <div><p class="lk">Integration</p><p class="lv">Taqnyat SMS gateway · Nodemailer/SMTP · Express auth routes</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+  <div class="wrap">
+
+    <figure>
+      <img src="assets/arabati.webp" alt="Arabati marketplace homepage live at arabatihub.sa with Arabic RTL layout and yellow-black branding" loading="lazy">
+      <figcaption>Fig. 1 — Live at arabatihub.sa: the Arabic RTL marketplace homepage, publicly reachable today.</figcaption>
+    </figure>
+
+    <div class="case-section">
+      <h2>The gap: a marketplace you couldn't trust yet</h2>
+      <p>The platform (Express 5 + PostgreSQL/Drizzle backend, React/Vite frontend, pnpm monorepo) originated as a Replit/PaaS-style project and lacked two things a real marketplace needs. First, real production hosting under its own Saudi domain rather than a sandbox. Second, working identity verification: the login UI shipped with SMS-based two-factor visibly disabled — a "قريباً / coming soon" button. For a peer-to-peer marketplace where buyers, renters, and truck owners must trust each other's identity, a dead verification button is a broken trust signal.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Deployment: from sandbox to .sa</h2>
+      <ul>
+        <li>Provisioned and configured a self-managed VPS and prepared it for production hosting</li>
+        <li>Registered DNS records, pointed the Saudi domain at the server, and enabled HTTPS/SSL</li>
+        <li>Adjusted the frontend build/runtime configuration (<code>vite.config.ts</code>) so Replit-specific assumptions didn't break the app on independent infrastructure</li>
+        <li>Troubleshot domain, server, SSL, and deployment issues through to stable public access</li>
+      </ul>
+    </div>
+
+    <div class="case-section">
+      <h2>The OTP system: verification that works with real Saudi numbers</h2>
+      <p>I designed and implemented the identity-verification layer end to end:</p>
+      <ul>
+        <li><strong>OTP store</strong> — 6-digit codes, 10-minute expiry, capped verification attempts</li>
+        <li><strong>Taqnyat SMS client</strong> — Bearer-token authenticated calls to the Saudi SMS gateway, sending Arabic-language OTP messages, with phone numbers normalized from local format (05x) to international (966x)</li>
+        <li><strong>Email OTP path</strong> — Nodemailer/SMTP verification wired into the registration flow</li>
+        <li><strong>Two-factor login</strong> — a route layer letting users verify by either channel, and the previously disabled SMS option enabled in the login UI</li>
+        <li><strong>Safe fallback</strong> — if SMS credentials aren't configured, the system logs the code instead of failing silently</li>
+      </ul>
+    </div>
+
+    <div class="case-section">
+      <h2>Before / after</h2>
+      <table class="map-table">
+        <thead><tr><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>PaaS sandbox hosting</td><td>Self-managed VPS under a registered Saudi (.sa) domain with HTTPS</td></tr>
+          <tr><td>SMS 2FA button disabled ("coming soon")</td><td>Working phone OTP via Taqnyat, in Arabic, with Saudi number normalization</td></tr>
+          <tr><td>No email verification</td><td>Email OTP step in registration; two-factor login by either channel</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="case-section">
+      <h2>Outcome</h2>
+      <p>The platform went from a sandboxed prototype with a disabled verification flow to a live, publicly reachable production deployment at <a href="https://arabatihub.sa" rel="noopener">arabatihub.sa</a> — with working phone and email OTP verification, the piece of infrastructure a marketplace needs before it can be trusted with real transactions. This project shows the infrastructure and integration side of my skill set, alongside the UX-led work elsewhere in this portfolio: knowing how to take a built product from "code" to something real users can trust and log into.</p>
+    </div>
+
+  </div>
+  <div class="wrap next-prev">
+    <a href="kamc.html">← Prev: KAMC Center App Launcher</a>
+    <a href="index.html#work">All work →</a>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-contact">
+      <a href="mailto:SFghamdi@outlook.com">SFghamdi@outlook.com</a>
+      <a href="https://www.linkedin.com/in/saqer-alghamdi/" rel="noopener">linkedin.com/in/saqer-alghamdi</a>
+    </div>
+    <p class="foot-note" style="margin-top:0">© 2026 Saqer Al-Ghamdi</p>
+  </div>
+</footer>
+
+</body>
+</html>

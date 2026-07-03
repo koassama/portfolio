@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA Transport Management System — Case Study · Saqer Al-Ghamdi</title>
+<meta name="description" content="A bilingual, offline-first Electron desktop app for managing a tourism transport business: trips, fleet compliance, agents, and financial reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Saqer Al-Ghamdi <span class="ar">صقر الغامدي</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html#work">← Work / 03 — Desktop App · Commercial Product</a>
+    <h1>SA Transport Management System</h1>
+    <p class="case-ar">نظام إدارة النقل السياحي</p>
+    <p class="case-lede">A bilingual (Arabic/English), offline-first Windows desktop application for running a tourism transportation business end-to-end — trips, drivers, vehicles, customers, agents, expenses, and profit/loss reporting — shipped as a licensed, installable commercial product.</p>
+    <div class="ledger">
+      <div><p class="lk">Role</p><p class="lv">Sole software engineer &amp; system architect</p></div>
+      <div><p class="lk">Client</p><p class="lv">Freelance work for FENY Development Team (brief, name &amp; branding set by client)</p></div>
+      <div><p class="lk">Stack</p><p class="lv">Electron 28 · React 18 · Vite · Tailwind</p></div>
+      <div><p class="lk">Data</p><p class="lv">Encrypted SQLite (sql.js) + Firebase sync</p></div>
+      <div><p class="lk">Shipped</p><p class="lv">Licensed releases v1.0.0 → v1.2.0 (NSIS installer)</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="case-body">
+  <div class="wrap">
+
+    <figure>
+      <img src="assets/sa.webp" alt="SA Transport Arabic dashboard showing fleet, driver, trip and profit KPIs with Hijri date" loading="lazy">
+      <figcaption>Fig. 1 — The control dashboard: fleet and driver status, financial KPIs, Hijri date, license status badge.</figcaption>
+    </figure>
+
+    <div class="case-section">
+      <h2>The business problem: a company run on spreadsheets</h2>
+      <p>Small-to-medium transport operators in Saudi Arabia often run trip logistics, fleet compliance, and financial reporting through disconnected spreadsheets or paper records. That makes it hard to track vehicle and driver document expiries, calculate agent commissions, or produce reliable profit/loss reports. This system centralizes those workflows into one auditable, role-based application.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>Architecture: local-first, encrypted, synced</h2>
+      <p>The data layer is offline-first: an encrypted SQLite database (via sql.js) stored locally per user, with an automatic migration system that provisions all tables on first launch — no manual setup — synced opportunistically to Firebase Realtime Database, with Firebase Authentication for identity. The Electron shell follows a proper main/renderer split with a preload bridge, and the packaging pipeline (electron-builder) produces a distributable NSIS Windows installer.</p>
+      <p>Because this is commercial software, I also built a time-limited license-key activation system that gates the product — visible in the UI as a live license-status badge.</p>
+    </div>
+
+    <div class="case-section">
+      <h2>UX decisions: dense data, made legible</h2>
+      <p>Coming from an HCI background, my priority was making a genuinely complex domain — multi-entity fleet plus financial operations — usable by day-to-day dispatch staff, not just accountants:</p>
+      <ul>
+        <li><strong>Alert-first design</strong> — expiring licenses, permits, and insurance are the recurring real-world pain point, so document-expiry status is surfaced as colored alert states and a dedicated alerts center</li>
+        <li><strong>Arabic-first RTL layout</strong> with correct Hijri date handling throughout, plus a full English mode</li>
+        <li><strong>Role-based views</strong> so different staff only see what's relevant to them, with granular permissions</li>
+        <li><strong>Printable report layouts</strong> for non-technical staff and external stakeholders</li>
+      </ul>
+    </div>
+
+    <div class="fig-grid">
+      <figure><img src="assets/sa1.webp" alt="Driver management screen with license expiry tracking, status summary cards and search" loading="lazy"><figcaption>Fig. 2 — Driver management: license expiry tracking with 30-day warning states.</figcaption></figure>
+      <figure><img src="assets/sa2.webp" alt="Profit and loss financial screen with income statement, margins and expense distribution" loading="lazy"><figcaption>Fig. 3 — Financials: profit/loss, income statement, expense distribution, printable in Arabic or English.</figcaption></figure>
+    </div>
+
+    <figure>
+      <img src="assets/sa3.webp" alt="Agent summary report with date filters and per-agent revenue, cost and profit table" loading="lazy">
+      <figcaption>Fig. 4 — Agent reporting: per-agent trips, revenue, costs, and profit with date-range filtering.</figcaption>
+    </figure>
+
+    <div class="case-section">
+      <h2>Key modules</h2>
+      <ul>
+        <li>Trip management with passenger manifests, routes, and revenue tracking</li>
+        <li>Driver and vehicle compliance — licenses, permits, insurance, registration, with automatic expiry alerts</li>
+        <li>Customer and agent management, commissions, invoicing, and summaries</li>
+        <li>Expense tracking, categorization, and profit/loss reports</li>
+        <li>Soft-delete/archive for all records; full local backup and restore; user/role administration</li>
+      </ul>
+    </div>
+
+    <div class="case-section">
+      <h2>Challenges</h2>
+      <ul>
+        <li>A reliable offline-first data layer with optional cloud sync, without conflicting writes</li>
+        <li>Encrypting and migrating a local SQLite database safely across app updates</li>
+        <li>Full Arabic RTL, bilingual UI, and Hijri dates across a data-dense application</li>
+        <li>A commercial license-key system to control distribution</li>
+      </ul>
+    </div>
+
+    <div class="case-section">
+      <h2>Outcome</h2>
+      <p>Shipped as a distributable, licensed Windows desktop application across multiple release builds (v1.0.0, v1.2.0) for a real transport-operations client — replacing manual tracking with automated compliance alerts and centralized financial reporting. End-to-end ownership: architecture, UI, licensing, and packaging, all solo.</p>
+    </div>
+
+  </div>
+  <div class="wrap next-prev">
+    <a href="dga-auditor.html">← Prev: Saudi DGA Compliance Auditor</a>
+    <a href="kamc.html">Next: KAMC Center App Launcher →</a>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-contact">
+      <a href="mailto:SFghamdi@outlook.com">SFghamdi@outlook.com</a>
+      <a href="https://www.linkedin.com/in/saqer-alghamdi/" rel="noopener">linkedin.com/in/saqer-alghamdi</a>
+    </div>
+    <p class="foot-note" style="margin-top:0">© 2026 Saqer Al-Ghamdi</p>
+  </div>
+</footer>
+
+</body>
+</html>
